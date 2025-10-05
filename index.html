@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>विदेशी vs भारतीय Apps - स्वदेशी Digital India</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --india-gradient: linear-gradient(135deg, #FF9933 0%, #FFFFFF 50%, #138808 100%);
+            --foreign-gradient: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            --indian-gradient: linear-gradient(135deg, #51cf66 0%, #37b24d 100%);
+            --shadow-lg: 0 20px 60px rgba(0,0,0,0.3);
+            --shadow-md: 0 10px 30px rgba(0,0,0,0.2);
+            --shadow-sm: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
+            25% { transform: translateY(-100px) translateX(100px) rotate(90deg); }
+            50% { transform: translateY(-200px) translateX(50px) rotate(180deg); }
+            75% { transform: translateY(-100px) translateX(-100px) rotate(270deg); }
+        }
+
+        /* Scroll Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #FF9933, #FFFFFF, #138808);
+            z-index: 9999;
+            transition: width 0.3s ease;
+            box-shadow: 0 2px 10px rgba(255, 153, 51, 0.5);
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Enhanced Header with Animation */
+        .header {
+            background: var(--india-gradient);
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo {
+            font-size: 5em;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            color: #000080;
+            text-shadow: 3px 3px 6px rgba(255,255,255,0.5), -2px -2px 4px rgba(0,0,0,0.2);
+            margin-bottom: 15px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            animation: fadeInDown 1s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header p {
+            font-size: 1.5em;
+            color: #333;
+            font-weight: 600;
+            animation: fadeInUp 1s ease 0.3s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tagline {
+            display: inline-block;
+            background: rgba(255,255,255,0.9);
+            padding: 15px 40px;
+            border-radius: 50px;
+            margin-top: 20px;
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #138808;
+            box-shadow: var(--shadow-md);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 30px 20px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-tab {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+            border: none;
+            border-radius: 50px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-tab:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .nav-tab.active {
+            background: var(--indian-gradient);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* Enhanced Comparison Section */
+        .comparison-section {
+            padding: 40px 20px;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            color: white;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            animation: slideInLeft 0.8s ease;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--india-gradient);
+            animation: slideWidth 2s ease-in-out infinite;
+        }
+
+        @keyframes slideWidth {
+            0%, 100% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
+        }
+
+        .comparison-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 50px;
+            perspective: 1000px;
+        }
+
+        /* Enhanced Side Cards */
+        .side {
+            padding: 40px;
+            border-radius: 25px;
+            min-height: 500px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255,255,255,0.2);
+            transition: all 0.5s ease;
+            animation: zoomIn 0.8s ease;
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .side:hover {
+            transform: translateY(-10px) rotateX(2deg);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+        }
+
+        .side::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .side:hover::before {
+            left: 100%;
+        }
+
+        .foreign-side {
+            background: var(--foreign-gradient);
+            color: white;
+        }
+
+        .indian-side {
+            background: var(--indian-gradient);
+            color: white;
+        }
+
+        .side h2 {
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 3px solid rgba(255,255,255,0.4);
+            position: relative;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .side h2::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: white;
+            animation: expandWidth 2s ease-in-out infinite;
+        }
+
+        @keyframes expandWidth {
+            0%, 100% { width: 60px; }
+            50% { width: 120px; }
+        }
+
+        /* Enhanced Category Cards */
+        .category {
+            margin-bottom: 40px;
+            animation: slideUp 0.6s ease;
+            transition: all 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .category:hover {
+            transform: scale(1.02);
+        }
+
+        .category h3 {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            padding: 15px 20px;
+            background: rgba(255,255,255,0.25);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 600;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+
+        .category h3:hover {
+            background: rgba(255,255,255,0.35);
+            transform: translateX(5px);
+        }
+
+        .category h3 i {
+            font-size: 1.3em;
+            animation: spin 10s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .app-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        /* Enhanced App Items with Hover Effects */
+        .app-item {
+            background: rgba(255,255,255,0.2);
+            padding: 18px 20px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-item::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .app-item:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .app-item:hover {
+            transform: translateX(10px) scale(1.05);
+            background: rgba(255,255,255,0.35);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .app-icon {
+            font-size: 2em;
+            min-width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.2);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .app-item:hover .app-icon {
+            transform: rotate(360deg) scale(1.2);
+            background: rgba(255,255,255,0.4);
+        }
+
+        .app-name {
+            font-weight: 600;
+            font-size: 1.15em;
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.4);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            margin-left: 10px;
+            font-weight: 700;
+            animation: wiggle 2s ease-in-out infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+
+        /* Enhanced Stats Section */
+        .stats {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            padding: 50px 30px;
+            text-align: center;
+            color: white;
+            margin: 40px 20px;
+            border-radius: 25px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        .stats h3 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-box {
+            background: rgba(255,255,255,0.25);
+            padding: 35px 25px;
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+            transition: all 0.4s ease;
+            border: 2px solid rgba(255,255,255,0.2);
+            cursor: pointer;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-15px) scale(1.05);
+            background: rgba(255,255,255,0.35);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .stat-number {
+            font-size: 3.5em;
+            font-weight: 900;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #fff, #ffeaa7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: countUp 2s ease;
+        }
+
+        @keyframes countUp {
+            from {
+                opacity: 0;
+                transform: scale(0);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Call to Action Banner */
+        .cta-banner {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 50px 30px;
+            border-radius: 25px;
+            margin: 40px 20px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-banner::before {
+            content: '🇮🇳';
+            position: absolute;
+            font-size: 30em;
+            opacity: 0.1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: rotate 30s linear infinite;
+        }
+
+        .cta-banner h3 {
+            color: #2d3436;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-banner p {
+            color: #2d3436;
+            font-size: 1.3em;
+            line-height: 1.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 50px;
+            background: linear-gradient(135deg, #138808 0%, #51cf66 100%);
+            color: white;
+            font-size: 1.2em;
+            font-weight: 700;
+            border-radius: 50px;
+            margin-top: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-md);
+            border: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 15px 40px rgba(19, 136, 8, 0.4);
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 40px 20px;
+            margin: 40px 0;
+        }
+
+        .feature-card {
+            background: rgba(255,255,255,0.95);
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+            transition: all 0.4s ease;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px) rotateY(5deg);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            background: var(--indian-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .feature-title {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #2d3436;
+            margin-bottom: 15px;
+        }
+
+        .feature-desc {
+            font-size: 1.05em;
+            color: #636e72;
+            line-height: 1.6;
+        }
+
+        /* Enhanced Footer */
+        .footer {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 1em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--india-gradient);
+        }
+
+        .footer p {
+            margin: 10px 0;
+            animation: fadeIn 2s ease;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .social-link:hover {
+            background: white;
+            color: #2c3e50;
+            transform: translateY(-5px) rotate(360deg);
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--indian-gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-md);
+            z-index: 1000;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-10px) scale(1.1);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Loading Animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .spinner {
+            width: 80px;
+            height: 80px;
+            border: 8px solid rgba(255,255,255,0.2);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spinLoader 1s linear infinite;
+        }
+
+        @keyframes spinLoader {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .comparison-container {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 2.5em;
+            }
+
+            .section-title {
+                font-size: 2em;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .header p {
+                font-size: 1.2em;
+            }
+
+            .logo {
+                font-size: 3.5em;
+            }
+
+            .side h2 {
+                font-size: 1.6em;
+            }
+
+            .category h3 {
+                font-size: 1.2em;
+            }
+
+            .app-item {
+                padding: 14px 16px;
+            }
+
+            .stat-number {
+                font-size: 2.5em;
+            }
+
+            .nav-tabs {
+                gap: 10px;
+            }
+
+            .nav-tab {
+                padding: 10px 18px;
+                font-size: 0.9em;
+            }
+        }
+
+        /* Tooltip */
+        [data-tooltip] {
+            position: relative;
+        }
+
+        [data-tooltip]::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-10px);
+            padding: 8px 12px;
+            background: rgba(0,0,0,0.9);
+            color: white;
+            font-size: 0.85em;
+            border-radius: 8px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        [data-tooltip]:hover::after {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-5px);
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #34495e;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--indian-gradient);
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #37b24d 0%, #51cf66 100%);
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Background Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <div class="container">
+        <!-- Enhanced Header -->
+        <div class="header">
+            <div class="header-content">
+                <div class="logo">🇮🇳</div>
+                <h1>विदेशी vs भारतीय Apps तुलना</h1>
+                <p>स्वदेशी ऐप्स - आत्मनिर्भर भारत की ओर</p>
+                <div class="tagline">
+                    <i class="fas fa-heart"></i> Digital India | Vocal for Local
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="scrollToSection('messaging')">
+                <i class="fas fa-comments"></i> Messaging
+            </button>
+            <button class="nav-tab" onclick="scrollToSection('social')">
+                <i class="fas fa-share-alt"></i> Social Media
+            </button>
+            <button class="nav-tab" onclick="scrollToSection('search')">
+                <i class="fas fa-search"></i> Search
+            </button>
+            <button class="nav-tab" onclick="scrollToSection('maps')">
+                <i class="fas fa-map-marked-alt"></i> Maps
+            </button>
+            <button class="nav-tab" onclick="scrollToSection('cloud')">
+                <i class="fas fa-cloud"></i> Cloud
+            </button>
+            <button class="nav-tab" onclick="scrollToSection('ai')">
+                <i class="fas fa-robot"></i> AI Apps
+            </button>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                <div class="feature-title">Data Privacy</div>
+                <div class="feature-desc">भारतीय ऐप्स आपका डेटा भारत में सुरक्षित रखते हैं</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-rocket"></i></div>
+                <div class="feature-title">Innovation</div>
+                <div class="feature-desc">देश में बने, विश्व स्तर की तकनीक</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-rupee-sign"></i></div>
+                <div class="feature-title">Economic Growth</div>
+                <div class="feature-desc">भारतीय अर्थव्यवस्था को मजबूत बनाएं</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-language"></i></div>
+                <div class="feature-title">Indian Languages</div>
+                <div class="feature-desc">सभी भारतीय भाषाओं में उपलब्ध</div>
+            </div>
+        </div>
+
+        <!-- Comparison Sections -->
+        <div class="comparison-section" id="messaging">
+            <h2 class="section-title"><i class="fas fa-comments"></i> Messaging & Communication Apps</h2>
+            <div class="comparison-container">
+                <div class="side foreign-side">
+                    <h2>🌎 विदेशी Apps</h2>
+                    <div class="category">
+                        <h3><i class="fas fa-comments"></i> मैसेजिंग ऐप्स</h3>
+                        <div class="app-list">
+                            <div class="app-item" data-tooltip="Meta/USA">
+                                <div class="app-icon"><i class="fab fa-whatsapp"></i></div>
+                                <div class="app-name">WhatsApp</div>
+                            </div>
+                            <div class="app-item" data-tooltip="Meta/USA">
+                                <div class="app-icon"><i class="fab fa-facebook-messenger"></i></div>
+                                <div class="app-name">Messenger</div>
+                            </div>
+                            <div class="app-item" data-tooltip="Russia">
+                                <div class="app-icon"><i class="fab fa-telegram"></i></div>
+                                <div class="app-name">Telegram</div>
+                            </div>
+                            <div class="app-item" data-tooltip="China - Banned">
+                                <div class="app-icon"><i class="fas fa-comment-dots"></i></div>
+                                <div class="app-name">WeChat <span class="badge">⛔ BANNED</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="side indian-side">
+                    <h2>🇮🇳 भारतीय स्वदेशी Apps</h2>
+                    <div class="category">
+                        <h3><i class="fas fa-comments"></i> मैसेजिंग ऐप्स</h3>
+                        <div class="app-list">
+                            <div class="app-item" data-tooltip="Zoho Chennai">
+                                <div class="app-icon"><i class="fas fa-comment"></i></div>
+                                <div class="app-name">Arattai <span class="badge">🔥 NEW</span></div>
+                            </div>
+                            <div class="app-item" data-tooltip="Government of India">
+                                <div class="app-icon"><i class="fas fa-comments"></i></div>
+                                <div class="app-name">Sandes <span class="badge">🏛️ GOVT</span></div>
+                            </div>
+                            <div class="app-item" data-tooltip="Reliance Jio">
+                                <div class="app-icon"><i class="fas fa-comment-dots"></i></div>
+                                <div class="app-name">JioChat</div>
+                            </div>
+                            <div class="app-item" data-tooltip="Made in India">
+                                <div class="app-icon"><i class="fas fa-comment-alt"></i></div>
+                                <div class="app-name">Indian Messenger</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="comparison-section" id="social">
+            <h2 class="section-title"><i class="fas fa-share-alt"></i> Social Media Apps</h2>
+            <div class="comparison-container">
+                <div class="side foreign-side">
+                    <h2>🌎 विदेशी सोशल मीडिया</h2>
+                    <div class="category">
+                        <h3><i class="fas fa-share-alt"></i> सोशल नेटवर्क</h3>
+                        <div class="app-list">
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fab fa-facebook"></i></div>
+                                <div class="app-name">Facebook</div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fab fa-instagram"></i></div>
+                                <div class="app-name">Instagram</div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fab fa-twitter"></i></div>
+                                <div class="app-name">Twitter/X</div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fab fa-snapchat"></i></div>
+                                <div class="app-name">Snapchat</div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fab fa-reddit"></i></div>
+                                <div class="app-name">Reddit</div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fas fa-video"></i></div>
+                                <div class="app-name">TikTok <span class="badge">⛔ BANNED</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="side indian-side">
+                    <h2>🇮🇳 भारतीय सोशल मीडिया</h2>
+                    <div class="category">
+                        <h3><i class="fas fa-share-alt"></i> सोशल नेटवर्क</h3>
+                        <div class="app-list">
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fas fa-users"></i></div>
+                                <div class="app-name">ShareChat <span class="badge">⭐ TOP</span></div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fas fa-user-circle"></i></div>
+                                <div class="app-name">Elyments</div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fas fa-dove"></i></div>
+                                <div class="app-name">Koo</div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fas fa-bullhorn"></i></div>
+                                <div class="app-name">Tooter</div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fas fa-video"></i></div>
+                                <div class="app-name">Chingari <span class="badge">🎥 VIDEO</span></div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fas fa-film"></i></div>
+                                <div class="app-name">Moj</div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fas fa-play-circle"></i></div>
+                                <div class="app-name">Josh</div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fas fa-video"></i></div>
+                                <div class="app-name">MX TakaTak</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="comparison-section" id="search">
+            <h2 class="section-title"><i class="fas fa-search"></i> Search Engines & Browsers</h2>
+            <div class="comparison-container">
+                <div class="side foreign-side">
+                    <h2>🌎 विदेशी सर्च इंजन</h2>
+                    <div class="category">
+                        <h3><i class="fas fa-search"></i> सर्च इंजन</h3>
+                        <div class="app-list">
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fab fa-google"></i></div>
+                                <div class="app-name">Google Search</div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fab fa-microsoft"></i></div>
+                                <div class="app-name">Bing</div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fas fa-search"></i></div>
+                                <div class="app-name">Yahoo Search</div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fas fa-duck"></i></div>
+                                <div class="app-name">DuckDuckGo</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="category">
+                        <h3><i class="fas fa-globe"></i> वेब ब्राउज़र</h3>
+                        <div class="app-list">
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fab fa-chrome"></i></div>
+                                <div class="app-name">Google Chrome</div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fab fa-firefox"></i></div>
+                                <div class="app-name">Mozilla Firefox</div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fab fa-safari"></i></div>
+                                <div class="app-name">Safari</div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fab fa-edge"></i></div>
+                                <div class="app-name">Microsoft Edge</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="side indian-side">
+                    <h2>🇮🇳 भारतीय सर्च इंजन</h2>
+                    <div class="category">
+                        <h3><i class="fas fa-search"></i> सर्च इंजन</h3>
+                        <div class="app-list">
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fas fa-comet"></i></div>
+                                <div class="app-name">Comet Search <span class="badge">🚀 NEW</span></div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fas fa-search"></i></div>
+                                <div class="app-name">Qmamu</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="category">
+                        <h3><i class="fas fa-globe"></i> वेब ब्राउज़र</h3>
+                        <div class="app-list">
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fas fa-compass"></i></div>
+                                <div class="app-name">ULAA Browser <span class="badge">🔒 PRIVACY</span></div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fas fa-globe"></i></div>
+                                <div class="app-name">Epic Privacy Browser</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="comparison-section" id="maps">
+            <h2 class="section-title"><i class="fas fa-map-marked-alt"></i> Navigation & Maps</h2>
+            <div class="comparison-container">
+                <div class="side foreign-side">
+                    <h2>🌎 विदेशी मैप्स</h2>
+                    <div class="category">
+                        <h3><i class="fas fa-map-marked-alt"></i> नेविगेशन</h3>
+                        <div class="app-list">
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fas fa-map-marker-alt"></i></div>
+                                <div class="app-name">Google Maps</div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fas fa-location-arrow"></i></div>
+                                <div class="app-name">Apple Maps</div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fas fa-car"></i></div>
+                                <div class="app-name">Waze</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="side indian-side">
+                    <h2>🇮🇳 भारतीय मैप्स</h2>
+                    <div class="category">
+                        <h3><i class="fas fa-map-marked-alt"></i> नेविगेशन</h3>
+                        <div class="app-list">
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fas fa-map"></i></div>
+                                <div class="app-name">MapmyIndia <span class="badge">🛰️ NavIC</span></div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fas fa-satellite"></i></div>
+                                <div class="app-name">Bhuvan <span class="badge">🚀 ISRO</span></div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fas fa-location-arrow"></i></div>
+                                <div class="app-name">Mappls</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="comparison-section" id="cloud">
+            <h2 class="section-title"><i class="fas fa-cloud"></i> Cloud Storage & Office</h2>
+            <div class="comparison-container">
+                <div class="side foreign-side">
+                    <h2>🌎 विदेशी क्लाउड</h2>
+                    <div class="category">
+                        <h3><i class="fas fa-cloud"></i> क्लाउड स्टोरेज</h3>
+                        <div class="app-list">
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fab fa-google-drive"></i></div>
+                                <div class="app-name">Google Drive</div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fab fa-dropbox"></i></div>
+                                <div class="app-name">Dropbox</div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fab fa-microsoft"></i></div>
+                                <div class="app-name">OneDrive</div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fab fa-apple"></i></div>
+                                <div class="app-name">iCloud</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="category">
+                        <h3><i class="fas fa-file-alt"></i> ऑफिस</h3>
+                        <div class="app-list">
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fab fa-microsoft"></i></div>
+                                <div class="app-name">Microsoft 365</div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fas fa-file"></i></div>
+                                <div class="app-name">Google Workspace</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="side indian-side">
+                    <h2>🇮🇳 भारतीय क्लाउड</h2>
+                    <div class="category">
+                        <h3><i class="fas fa-cloud"></i> क्लाउड स्टोरेज</h3>
+                        <div class="app-list">
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fas fa-database"></i></div>
+                                <div class="app-name">DigiBoxx <span class="badge">🇮🇳 स्वदेशी</span></div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                                <div class="app-name">DigiLocker <span class="badge">🏛️ GOVT</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="category">
+                        <h3><i class="fas fa-file-alt"></i> ऑफिस</h3>
+                        <div class="app-list">
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fas fa-briefcase"></i></div>
+                                <div class="app-name">Zoho Suite <span class="badge">⭐ Chennai</span></div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fas fa-file-word"></i></div>
+                                <div class="app-name">Zoho Writer</div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fas fa-table"></i></div>
+                                <div class="app-name">Zoho Sheet</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="comparison-section" id="ai">
+            <h2 class="section-title"><i class="fas fa-robot"></i> AI Apps & Tools</h2>
+            <div class="comparison-container">
+                <div class="side foreign-side">
+                    <h2>🌎 विदेशी AI</h2>
+                    <div class="category">
+                        <h3><i class="fas fa-robot"></i> AI चैटबॉट</h3>
+                        <div class="app-list">
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fas fa-comments"></i></div>
+                                <div class="app-name">ChatGPT</div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fab fa-google"></i></div>
+                                <div class="app-name">Google Gemini</div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fas fa-brain"></i></div>
+                                <div class="app-name">Claude</div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fab fa-microsoft"></i></div>
+                                <div class="app-name">Microsoft Copilot</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="side indian-side">
+                    <h2>🇮🇳 भारतीय AI</h2>
+                    <div class="category">
+                        <h3><i class="fas fa-robot"></i> AI चैटबॉट</h3>
+                        <div class="app-list">
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fas fa-search"></i></div>
+                                <div class="app-name">Krutrim AI <span class="badge">⚡ Ola</span></div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fas fa-graduation-cap"></i></div>
+                                <div class="app-name">Bhasha AI</div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fas fa-language"></i></div>
+                                <div class="app-name">Bhashini <span class="badge">🏛️ GOVT</span></div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon"><i class="fas fa-microphone"></i></div>
+                                <div class="app-name">Jugalbandi</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enhanced Stats Section -->
+        <div class="stats">
+            <h3>📊 आँकड़े एक नज़र में</h3>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-number">30+</div>
+                    <div>विदेशी Apps</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">35+</div>
+                    <div>भारतीय Apps</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">10+</div>
+                    <div>Categories</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">100%</div>
+                    <div>Made in India</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Banner -->
+        <div class="cta-banner">
+            <h3>🇮🇳 आत्मनिर्भर भारत - स्वदेशी ऐप्स अपनाएं</h3>
+            <p>
+                भारतीय ऐप्स का उपयोग करके हम अपने देश की डिजिटल अर्थव्यवस्था को मजबूत बना सकते हैं।<br>
+                <strong>डेटा प्राइवेसी</strong>, <strong>लोकल इनोवेशन</strong>, और <strong>आत्मनिर्भरता</strong> के लिए स्वदेशी ऐप्स चुनें!
+            </p>
+            <button class="cta-button" onclick="alert('धन्यवाद! स्वदेशी ऐप्स डाउनलोड करें और भारत को डिजिटल रूप से सशक्त बनाएं! 🇮🇳')">
+                <i class="fas fa-download"></i> स्वदेशी ऐप्स अपनाएं
+            </button>
+        </div>
+
+        <!-- Enhanced Footer -->
+        <div class="footer">
+            <p><strong>🇮🇳 Made in India</strong> | स्वदेशी Apps Comparison Portal</p>
+            <p style="margin-top: 15px; font-size: 1.1em;">आत्मनिर्भर भारत • Vocal for Local • Digital India</p>
+            <div class="social-links">
+                <div class="social-link"><i class="fab fa-facebook"></i></div>
+                <div class="social-link"><i class="fab fa-twitter"></i></div>
+                <div class="social-link"><i class="fab fa-instagram"></i></div>
+                <div class="social-link"><i class="fab fa-linkedin"></i></div>
+                <div class="social-link"><i class="fab fa-youtube"></i></div>
+            </div>
+            <p style="margin-top: 20px; font-size: 0.9em; opacity: 0.8;">
+                नोट: यह जानकारी केवल शैक्षणिक उद्देश्यों के लिए है। सभी ट्रेडमार्क और लोगो उनके संबंधित मालिकों की संपत्ति हैं।
+            </p>
+            <p style="margin-top: 10px; font-size: 0.85em; opacity: 0.7;">
+                © 2025 Swadeshi Apps Portal | Made with ❤️ in India
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Loading Screen
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loading').classList.add('hidden');
+            }, 1000);
+        });
+
+        // Progress Bar
+        window.addEventListener('scroll', function() {
+            var winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            var scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // Background Particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.width = Math.random() * 100 + 50 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (Math.random() * 20 + 15) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // Back to Top Button
+        window.addEventListener('scroll', function() {
+            const backToTop = document.getElementById('backToTop');
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+
+        document.getElementById('backToTop').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Scroll to Section
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            // Update active tab
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.closest('.nav-tab').classList.add('active');
+        }
+
+        // Animate on Scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.app-item').forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(20px)';
+            item.style.transition = 'all 0.5s ease';
+            observer.observe(item);
+        });
+
+        // Add click effect to app items
+        document.querySelectorAll('.app-item').forEach(item => {
+            item.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            });
+        });
+    </script>
+</body>
+</html>
